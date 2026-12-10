@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-144040-BB5C-kurkov-a358612-extended-stirling-row-edge",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $w(n)$ be the number of ones in the binary expansion of $n$ (OEIS A000120), and let $P(n)$ be OEIS A284005. For the rational extended Stirling array $T$ of OEIS A358612, prove that for every integer $n\\ge 0$, the last entry of row $n$ satisfies $$T(n,w(n)+2)=\\frac{P(n)}{(1+w(n))!}.$$ The quotient on the right is OEIS A341392.",
+          "title": "Kurkov’s row-edge conjecture for the extended Stirling triangle in OEIS A358612",
+          "value": "The identity gives the last entry of every row directly from the binary weight and a product along successive binary shifts of the row index."
+        },
+        "zh": {
+          "statement": "设 $w(n)$ 为 $n$ 的二进制展开中 1 的个数（OEIS A000120），$P(n)$ 为 OEIS A284005。对 OEIS A358612 的有理数扩展斯特林数组 $T$，证明每个整数 $n\\ge 0$ 所对应的第 $n$ 行末项都满足 $$T(n,w(n)+2)=\\frac{P(n)}{(1+w(n))!}.$$ 右侧的商是 OEIS A341392。",
+          "title": "Kurkov 关于 OEIS A358612 扩展斯特林三角形行末项的猜想",
+          "value": "该恒等式用行下标的二进制重量和逐次右移所得的乘积，直接给出每一行的末项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "OEIS A358612, revision 52, FORMULA (%F), first identity in “Conjectured formulas”. The initial values and recurrences are given in FORMULA and the scalar PARI program in PROG.",
+        "path": "README.md",
+        "prior_credit": "Mikhail Kurkov posed the row-edge identity in OEIS A358612. Antti Karttunen authored A284005, the numerator sequence. TrureTuring later proved the complete conjecture for the same scalar array and every natural row in the cited fixed Lean declaration.",
+        "revision": "637abb40c712e2fcada31cb596846081c0cc458a",
+        "sha256": "243105d2c13bb126762477d7cd1e6db08d847c0137f8e01f7e1b8d83dbc2106a"
+      },
+      "state": "preparing",
+      "target_digest": "43c1de2883d3133b904aff38e13b74a2456ad600c601c2ebf6b4b4e9609d335a"
+    }
+  }
 }
