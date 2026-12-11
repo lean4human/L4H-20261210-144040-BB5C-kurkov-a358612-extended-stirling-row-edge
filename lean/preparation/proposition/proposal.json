@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $w(n)$ be the number of ones in the binary expansion of $n$ (OEIS A000120)",
+      "id": "binary-weight",
+      "lean_fragment": "def A358612.wt (n : Nat) : Nat := (Nat.digits 2 n).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rows of $T$ are indexed by $n\\ge 0$ and the columns by $k\\ge 1$. The initial values are $T(n,1)=1$ for every $n\\ge 0$, $T(0,2)=1$, and $T(0,k)=0$ for $k\\ge 3$.",
+      "id": "array-initial-values",
+      "lean_fragment": "def A358612.T (n k : ℕ) : ℚ :=\n  if k = 0 then 0 else\n  if k = 1 then 1 else\n  if n = 0 then (if k = 2 then 1 else 0) else",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$T(2h+1,k)=kT(h,k)+T(h,k-1)\\qquad(h\\ge 0),$$",
+      "id": "odd-array-recurrence",
+      "lean_fragment": "  (k : ℚ) * A358612.T (n / 2) k + A358612.T (n / 2) (k - 1) -\n    if n % 2 = 0 then\n      (A358612.T n (k - 1) + A358612.T (n / 2) (k - 1)) / ((k : ℚ) - 1)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$T(2h,k)=kT(h,k)+T(h,k-1)-\\frac{T(2h,k-1)+T(h,k-1)}{k-1}\\qquad(h\\ge 1).$$",
+      "id": "even-array-recurrence",
+      "lean_fragment": "  (k : ℚ) * A358612.T (n / 2) k + A358612.T (n / 2) (k - 1) -\n    if n % 2 = 0 then\n      (A358612.T n (k - 1) + A358612.T (n / 2) (k - 1)) / ((k : ℚ) - 1)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All array arithmetic is over $\\mathbb{Q}$.",
+      "id": "rational-array",
+      "lean_fragment": "def A358612.T (n k : ℕ) : ℚ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The binary weight has $w(0)=0$.",
+      "id": "binary-weight-zero",
+      "lean_fragment": "def A358612.wt (n : Nat) : Nat := (Nat.digits 2 n).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The product sequence has $P(0)=1$ and $P(1)=2$, with $P(n)=(1+w(n))P(\\lfloor n/2\\rfloor)$ for $n>1$.",
+      "id": "numerator-sequence",
+      "lean_fragment": "def A358612.a : ℕ → ℕ\n  | 0 => 1\n  | n + 1 => (1 + A358612.wt (n + 1)) * A358612.a ((n + 1) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the rational extended Stirling array $T$ of OEIS A358612, prove that for every integer $n\\ge 0$, the last entry of row $n$ satisfies $$T(n,w(n)+2)=\\frac{P(n)}{(1+w(n))!}.$$ The quotient on the right is OEIS A341392.",
+      "id": "universal-row-edge",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, A358612.T n (A358612.wt n + 2) =\n    (A358612.a n : ℚ) / ((1 + A358612.wt n).factorial : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-637abb40c712e2fcada31cb596846081c0cc458a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition fixes the original scalar rational recurrence, the binary weight and the numerator sequence. It states the rational factorial quotient at the last column for every natural row including zero.",
+      "credit": "Mikhail Kurkov is credited for the first conjectured formula in OEIS A358612. Antti Karttunen is credited for the numerator sequence A284005. The cited TrureTuring declaration provides the complete Lean proof.",
+      "motivation": "The row length in Kurkov’s extended Stirling triangle is determined by binary weight. This identity gives the entry in the last column of every row using the same weight and the A284005 product.",
+      "statement": "Let $w(n)$ be the number of ones in the binary expansion of $n$ (OEIS A000120), and let $P(n)$ be OEIS A284005. For the rational extended Stirling array $T$ of OEIS A358612, prove that for every integer $n\\ge 0$, the last entry of row $n$ satisfies $$T(n,w(n)+2)=\\frac{P(n)}{(1+w(n))!}.$$ The quotient on the right is OEIS A341392.",
+      "title": "Kurkov’s row-edge conjecture for the extended Stirling triangle in OEIS A358612"
+    },
+    "zh": {
+      "contribution": "Lean 命题固定原标量有理数递推、二进制重量和分子数列，对包括零在内的每个自然数下标断言行末项等于指定的阶乘商。",
+      "credit": "OEIS A358612 公式栏的第一条猜想归于 Mikhail Kurkov。分子数列 A284005 的作者为 Antti Karttunen。固定版本的 TrureTuring 声明给出完整的 Lean 证明。",
+      "motivation": "Kurkov 的扩展斯特林三角形由行下标的二进制重量确定行长。这个恒等式用同一重量和 A284005 的乘积，直接给出每一行的末项。",
+      "statement": "设 $w(n)$ 为 $n$ 的二进制展开中 1 的个数（OEIS A000120），$P(n)$ 为 OEIS A284005。对 OEIS A358612 的有理数扩展斯特林数组 $T$，证明每个整数 $n\\ge 0$ 所对应的第 $n$ 行末项都满足 $$T(n,w(n)+2)=\\frac{P(n)}{(1+w(n))!}.$$ 右侧的商是 OEIS A341392。",
+      "title": "Kurkov 关于 OEIS A358612 扩展斯特林三角形行末项的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-144040-BB5C-kurkov-a358612-extended-stirling-row-edge",
+  "review_scope": {
+    "boundary_cases": "The reviewer checked column one, the three cases in the initial row, the first odd and positive even rows, the first recurrence column, and numerator indices zero and one.",
+    "correspondence": {
+      "conclusion": "The entry in column w(n)+2 equals the quotient of P(n) by the factorial of 1+w(n), with both numerator and denominator treated as rationals.",
+      "correspondence": "The frozen arithmetic and the Nat quantifier agree with the OEIS statement after substituting the A341392 name formula and identifying division by two on Nat with floor division.",
+      "definitions": "Use the A000120 binary digit count, the A284005 product with initial data, and the literal scalar A358612 recursion with rational arithmetic and positive source columns.",
+      "hypotheses": "Every natural row is covered. The column bounds and the odd and even row bounds specify defining cases of the array and introduce no separate target premise.",
+      "reviewer": "site-review-tJ9p57sDTWBTiBtM_zDX9yGeeatBD22rggMeZ9hlVJo",
+      "scope": "The review covers the first displayed conjectured formula, including row zero. The signed factorial-power transform and the dyadic block law are independently stated in the same FORMULA section.",
+      "source_statement": "The first conjectured identity in OEIS A358612 revision 52 FORMULA gives T(n,A000120(n)+2)=A341392(n) for every n at least zero."
+    },
+    "dependencies": "The frozen target imports only Mathlib. The proof citation separately uses the registered fixed TrureTuring Edge.result declaration and its original-owner array, weight and product.",
+    "domains": "The source rows are nonnegative integers, source columns are positive integers, array entries are rational, and the weight and numerator are natural-valued. The Lean extension at column zero is unused.",
+    "nonvacuity": "The target quantifier already has the row-zero instance. Its left side is the second entry of row zero, which is one, and its right side is one divided by the factorial of one.",
+    "preparer": "site-publication-637abb40c712e2fcada31cb596846081c0cc458a",
+    "reviewer": "site-review-tJ9p57sDTWBTiBtM_zDX9yGeeatBD22rggMeZ9hlVJo",
+    "source_sha256": "243105d2c13bb126762477d7cd1e6db08d847c0137f8e01f7e1b8d83dbc2106a",
+    "target_digest": "43c1de2883d3133b904aff38e13b74a2456ad600c601c2ebf6b4b4e9609d335a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Kurkov"
+    ],
+    "locator": "OEIS A358612, revision 52, FORMULA (%F), first identity in “Conjectured formulas”. The initial values and recurrences are given in FORMULA and the scalar PARI program in PROG.",
+    "path": "README.md",
+    "prior_credit": "Mikhail Kurkov posed the row-edge identity in OEIS A358612. Antti Karttunen authored A284005, the numerator sequence. TrureTuring later proved the complete conjecture for the same scalar array and every natural row in the cited fixed Lean declaration.",
+    "revision": "637abb40c712e2fcada31cb596846081c0cc458a",
+    "sha256": "243105d2c13bb126762477d7cd1e6db08d847c0137f8e01f7e1b8d83dbc2106a"
+  },
+  "source_digest": "243105d2c13bb126762477d7cd1e6db08d847c0137f8e01f7e1b8d83dbc2106a",
+  "sources": {
+    "README.md": {
+      "sha256": "243105d2c13bb126762477d7cd1e6db08d847c0137f8e01f7e1b8d83dbc2106a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Binary weight, OEIS A000120. -/\ndef A358612.wt (n : Nat) : Nat := (Nat.digits 2 n).sum\n\n/-- OEIS A284005. The successor clause also gives the value at one. -/\ndef A358612.a : ℕ → ℕ\n  | 0 => 1\n  | n + 1 => (1 + A358612.wt (n + 1)) * A358612.a ((n + 1) / 2)\n\n/-- The scalar rational recurrence with the extra column zero set to zero. -/\ndef A358612.T (n k : ℕ) : ℚ :=\n  if k = 0 then 0 else\n  if k = 1 then 1 else\n  if n = 0 then (if k = 2 then 1 else 0) else\n  (k : ℚ) * A358612.T (n / 2) k + A358612.T (n / 2) (k - 1) -\n    if n % 2 = 0 then\n      (A358612.T n (k - 1) + A358612.T (n / 2) (k - 1)) / ((k : ℚ) - 1)\n    else 0\ntermination_by (n, k)\ndecreasing_by\n  all_goals omega\n\n/-- Kurkov's row-edge identity, including row zero. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, A358612.T n (A358612.wt n + 2) =\n    (A358612.a n : ℚ) / ((1 + A358612.wt n).factorial : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "43c1de2883d3133b904aff38e13b74a2456ad600c601c2ebf6b4b4e9609d335a"
+  },
+  "target_id": "proposition"
+}

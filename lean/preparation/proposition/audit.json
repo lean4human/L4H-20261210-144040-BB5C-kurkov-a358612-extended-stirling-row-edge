@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero the digit sum is zero, so the zero-row edge has column index two and factorial argument one.",
+      "clause": "binary-weight",
+      "conclusion": "The resulting natural number is A000120 and supplies both the edge column and the factorial argument.",
+      "definitions": "Every base-two digit contributes its value, so the sum of the digits counts exactly the appearances of the digit one.",
+      "dependencies": "The weight is evaluated by Mathlib natural-number digits and finite list summation without an additional assumption.",
+      "hypotheses": "The base is fixed at two and there are no extra restrictions on the binary expansion of the given row index.",
+      "nonvacuity": "The weight is defined independently of the array, so every row has a well-defined weight before the target is evaluated.",
+      "quantifiers": "The binary weight is defined for every natural row index and takes values in the natural numbers.",
+      "scope_and_credit": "The OEIS link in A358612 FORMULA identifies A000120 as binary ones count. Kurkov uses that sequence in the row-edge conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The branches agree where row zero meets column one. The auxiliary column zero is outside the positive source domain and unused by the target recurrence.",
+      "clause": "array-initial-values",
+      "conclusion": "For every positive column in row zero and every first column, the Lean value is the rational initial value specified by FORMULA and PROG.",
+      "definitions": "The branches give one in column one on every row, then give one at row zero and column two and zero in the remaining positive columns of row zero.",
+      "dependencies": "The positive-column boundary branches are explicit in the array definition and require only rational zero and one.",
+      "hypotheses": "The first-column branch applies without a row restriction. The second and zero-tail initial values apply only at row zero.",
+      "nonvacuity": "The initial row begins with two ones, establishing an actual boundary case and giving a concrete term for the zero-row equality.",
+      "quantifiers": "The original array has a natural row index and an integer column index at least one, represented by the positive part of Nat.",
+      "scope_and_credit": "A358612 FORMULA gives the unit cases and its scalar PARI program gives the zero tail of the initial row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case h equal to zero gives row one. At k equal to two the predecessor column is one, where the unit boundary applies.",
+      "clause": "odd-array-recurrence",
+      "conclusion": "The rational coefficient k multiplies the parent entry at column k, and the parent entry at column k minus one is then added.",
+      "definitions": "For that row index the natural quotient by two is h and the remainder is one, so the parity correction is zero.",
+      "dependencies": "Both parent-row calls decrease the row index and the expression uses integer division by two before rational array arithmetic.",
+      "hypotheses": "The displayed lower bound on h is zero, and the preceding sentence imposes k at least two for both parity cases.",
+      "nonvacuity": "Row one and column two already enter this branch, so its positive row and column conditions have a common instance.",
+      "quantifiers": "This equation covers every odd row of the form two times a natural h plus one and every natural column k at least two.",
+      "scope_and_credit": "A358612 FORMULA gives this odd-row recurrence, and the first scalar PARI expression has the same two parent terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row zero is handled by the initial values. At k equal to two the correction denominator is one and both predecessor entries are in column one.",
+      "clause": "even-array-recurrence",
+      "conclusion": "Subtracting the rational correction gives exactly the source ordering, numerator and denominator after adding the two parent contributions.",
+      "definitions": "The quotient of the even row by two is h. The even branch uses the sum of the current-row and parent-row entries at the predecessor column.",
+      "dependencies": "The parent-row calls decrease the row and the same-row call decreases the column, as required by the lexicographic recursion on (n, k).",
+      "hypotheses": "The bounds h at least one and k at least two ensure a positive even row, a positive predecessor column and a nonzero divisor.",
+      "nonvacuity": "The smallest case h equal to one and k equal to two lies in the branch and has a defined nonzero denominator.",
+      "quantifiers": "This case covers every positive even row, written as two times a natural h with h at least one, and all columns k at least two.",
+      "scope_and_credit": "The even subtraction is from Kurkov’s A358612 FORMULA and the scalar PARI program, with the same predecessor-column references.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar denominator is nonzero for k at least two. The first-column and initial-row values are rational zero or one.",
+      "clause": "rational-array",
+      "conclusion": "All array operations are rational. In particular, the even correction uses exact rational division.",
+      "definitions": "The array returns a rational number, and the coefficient and the subtraction divisor in its general equation are rational.",
+      "dependencies": "The Lean rational type fixes the scalar arithmetic, and the natural indices are converted only where arithmetic on entries needs a scalar.",
+      "hypotheses": "The source fixes the rational scalar domain without imposing an integrality or support premise.",
+      "nonvacuity": "Positive source columns include the first column on every row, where the rational output is directly specified.",
+      "quantifiers": "The rational output type applies to all entries in the domain of the scalar array.",
+      "scope_and_credit": "Kurkov’s odd and even equations in FORMULA and the first scalar PARI program specify this interpretation of the array.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-weight equation is applied at row zero. It uses the same digit function that computes every positive-row weight.",
+      "clause": "binary-weight-zero",
+      "conclusion": "Substituting zero for the row index gives weight zero, so that the edge column is two and the factorial argument is one.",
+      "definitions": "The sum of base-two digits at index zero is zero, which agrees with the ones-counting definition of A000120.",
+      "dependencies": "The calculation uses the base-two digits of zero and their natural sum. It requires no array or product recurrence.",
+      "hypotheses": "The boundary equation follows from the base-two digit definition without an extra assumption about the origin.",
+      "nonvacuity": "The zero index belongs to Nat and to the original row domain, so the boundary value contributes to the actual target.",
+      "quantifiers": "This boundary statement fixes the value of the natural-valued weight at the single row index zero.",
+      "scope_and_credit": "The A000120 link in the row-edge formula identifies the weight used by Kurkov, including at the initial row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero Lean returns one. At one the weight is one and the quotient by two is zero, giving the factor two times the initial value one.",
+      "clause": "numerator-sequence",
+      "conclusion": "The Lean successor equation agrees with the source recurrence above one and reproduces its tabulated value two at one.",
+      "definitions": "The scalar factor is one plus the binary weight, and the previous sequence value is evaluated at the natural quotient by two.",
+      "dependencies": "The product definition depends on the previously defined binary weight and natural multiplication and division. Its value is cast to rationals in the target.",
+      "hypotheses": "The recurrence on indices greater than one relies on the initial values at zero and one specified by the source data.",
+      "nonvacuity": "Each positive argument has a strictly smaller floor-half index, so the recurrence reaches a supplied base value.",
+      "quantifiers": "The numerator is a natural-valued sequence on all natural indices, with the OEIS recursion stated for indices strictly greater than one.",
+      "scope_and_credit": "The A284005 recurrence and initial data are credited to Antti Karttunen, and A341392 uses this sequence as its numerator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At row zero the equality is T(0,2)=1/1!, and the factorial is positive on the whole natural domain.",
+      "clause": "universal-row-edge",
+      "conclusion": "The proposition affirms the equality in the direction written in A358612 FORMULA with A341392 expanded as the matching rational quotient.",
+      "definitions": "The column is two plus the binary ones count. The numerator is A284005 and the denominator is the factorial of one plus that same count.",
+      "dependencies": "The proposition depends on the scalar array and the two fixed sequences, with natural product and factorial cast into the rationals before division.",
+      "hypotheses": "The array, weight and product are fixed definitions. The universal equality has no extra hypothesis on the row or on the array.",
+      "nonvacuity": "The row-zero instance is in scope and both terms are defined. Every positive row is also in scope regardless of its binary digits.",
+      "quantifiers": "The target universally quantifies over every natural row index, exactly the nonnegative integer range of the OEIS identity.",
+      "scope_and_credit": "The first OEIS conjectured formula is attributed to Kurkov. The fixed TrureTuring result proves this same equality. The later two formulas have separate source coordinates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "41b22a2835d1c70e486edd85b03c4799f1bbdc0fb06e969bc59e5bf72eb0acb3",
+  "repository": "lean4human/L4H-20261210-144040-BB5C-kurkov-a358612-extended-stirling-row-edge",
+  "reviewer_operation": "site-review-tJ9p57sDTWBTiBtM_zDX9yGeeatBD22rggMeZ9hlVJo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A358612 revision 52 gives the row-edge equality on the entire nonnegative row domain. The row length in COMMENTS identifies the index as the last column, FORMULA and the first scalar PARI program specify the positive-column array and initial row, and the A341392 name expands the right side using the A000120 weight and A284005 numerator. The two positive-row parity cases and the zero-row and unit-column boundaries are represented in the frozen definition. A284005 supplies the base values and floor-half recursion, and the target includes row zero without any extra premise. The other conjectured formulas in the same section are independent source statements.",
+  "source_digest": "243105d2c13bb126762477d7cd1e6db08d847c0137f8e01f7e1b8d83dbc2106a",
+  "target_id": "proposition"
+}
